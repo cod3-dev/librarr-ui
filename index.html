@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Campus Library | Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Campus Library home" data-view="dashboard">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>
+          <strong>Campus Library</strong>
+          <small>Management System</small>
+        </span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link active" type="button" data-view="dashboard">
+          <span class="nav-icon" aria-hidden="true">⌂</span> Dashboard
+        </button>
+        <button class="nav-link" type="button" data-view="books">
+          <span class="nav-icon" aria-hidden="true">▤</span> Books
+        </button>
+        <button class="nav-link" type="button" data-view="students">
+          <span class="nav-icon" aria-hidden="true">♙</span> Students
+        </button>
+        <button class="nav-link" type="button" data-view="borrow">
+          <span class="nav-icon" aria-hidden="true">↗</span> Borrow &amp; return
+        </button>
+        <button class="nav-link" type="button" data-view="records">
+          <span class="nav-icon" aria-hidden="true">▣</span> Records
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">✦</span>
+        <strong>Your library, organized.</strong>
+        <p>Keep track of books, students, and loans in one simple place.</p>
+      </div>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Saved in this browser</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>Library</span><span class="breadcrumb-divider">/</span><strong id="page-title">Dashboard</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="today-label"></span>
+          <span class="avatar" aria-hidden="true">L</span>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-section active" id="dashboard-section" aria-labelledby="welcome-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h1 id="welcome-title">Good day, librarian <span aria-hidden="true">✦</span></h1>
+              <p class="muted">Here’s what’s happening at your library today.</p>
+            </div>
+            <button class="button button-primary" type="button" data-action="open-borrow">
+              <span aria-hidden="true">＋</span> Issue a book
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon icon-blue" aria-hidden="true">▤</div>
+              <div><p>Total books</p><strong id="stat-total">0</strong><small>Registered in library</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon icon-green" aria-hidden="true">✓</div>
+              <div><p>Available books</p><strong id="stat-available">0</strong><small>Ready to borrow</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon icon-orange" aria-hidden="true">↗</div>
+              <div><p>Borrowed books</p><strong id="stat-borrowed">0</strong><small>Currently on loan</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon icon-purple" aria-hidden="true">♙</div>
+              <div><p>Registered students</p><strong id="stat-students">0</strong><small>Library members</small></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel activity-panel">
+              <div class="panel-heading">
+                <div><h2>Recent activity</h2><p class="muted">The latest updates in your library</p></div>
+                <button class="text-button" type="button" data-view="records">View records <span aria-hidden="true">→</span></button>
+              </div>
+              <div id="recent-activity" class="activity-list"></div>
+            </article>
+            <article class="panel quick-panel">
+              <div class="panel-heading"><div><h2>Quick actions</h2><p class="muted">Common tasks, one click away</p></div></div>
+              <div class="quick-actions">
+                <button class="quick-action" type="button" data-action="open-book">
+                  <span class="quick-icon icon-blue" aria-hidden="true">＋</span><span><strong>Add a book</strong><small>Register a new title</small></span><span class="action-arrow" aria-hidden="true">→</span>
+                </button>
+                <button class="quick-action" type="button" data-action="open-student">
+                  <span class="quick-icon icon-purple" aria-hidden="true">＋</span><span><strong>Register a student</strong><small>Add a library member</small></span><span class="action-arrow" aria-hidden="true">→</span>
+                </button>
+                <button class="quick-action" type="button" data-action="open-borrow">
+                  <span class="quick-icon icon-green" aria-hidden="true">↗</span><span><strong>Borrow a book</strong><small>Issue a book to a student</small></span><span class="action-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section" id="books-section" aria-labelledby="books-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">COLLECTION</p><h1 id="books-title">Book management</h1><p class="muted">Add, update, and keep track of your library books.</p></div>
+            <button class="button button-primary" type="button" data-action="open-book"><span aria-hidden="true">＋</span> Add a book</button>
+          </div>
+          <article class="panel">
+            <div class="table-toolbar">
+              <div><h2>All books <span class="count-badge" id="books-count">0</span></h2><p class="muted">Search by book title or author</p></div>
+              <label class="search-box"><span aria-hidden="true">⌕</span><input id="book-search" type="search" placeholder="Search books..." aria-label="Search by title or author"></label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>BOOK</th><th>AUTHOR</th><th>CATEGORY</th><th>YEAR</th><th>STATUS</th><th class="actions-heading">ACTIONS</th></tr></thead>
+                <tbody id="books-table"></tbody>
+              </table>
+              <div class="empty-state hidden" id="books-empty"><span aria-hidden="true">▤</span><strong>No books found</strong><p>Try another search or add your first book.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="page-section" id="students-section" aria-labelledby="students-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">MEMBERS</p><h1 id="students-title">Student management</h1><p class="muted">Manage the students registered with your library.</p></div>
+            <button class="button button-primary" type="button" data-action="open-student"><span aria-hidden="true">＋</span> Register student</button>
+          </div>
+          <article class="panel">
+            <div class="table-toolbar"><div><h2>Registered students <span class="count-badge" id="students-count">0</span></h2><p class="muted">Student contact and department details</p></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>EMAIL</th><th>DEPARTMENT</th><th class="actions-heading">ACTIONS</th></tr></thead>
+                <tbody id="students-table"></tbody>
+              </table>
+              <div class="empty-state hidden" id="students-empty"><span aria-hidden="true">♙</span><strong>No students registered</strong><p>Register students to start issuing books.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="page-section" id="borrow-section" aria-labelledby="borrow-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">CIRCULATION</p><h1 id="borrow-title">Borrow &amp; return</h1><p class="muted">Issue available books to registered students or record a return.</p></div>
+            <button class="button button-primary" type="button" data-action="open-borrow"><span aria-hidden="true">＋</span> Issue a book</button>
+          </div>
+          <article class="panel">
+            <div class="table-toolbar"><div><h2>Currently borrowed <span class="count-badge" id="active-loans-count">0</span></h2><p class="muted">Books that have not yet been returned</p></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>BOOK</th><th>STUDENT</th><th>STUDENT ID</th><th>ISSUED ON</th><th>ACTION</th></tr></thead>
+                <tbody id="active-loans-table"></tbody>
+              </table>
+              <div class="empty-state hidden" id="loans-empty"><span aria-hidden="true">↗</span><strong>No books on loan</strong><p>Issued books will appear here.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="page-section" id="records-section" aria-labelledby="records-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">LIBRARY LOG</p><h1 id="records-title">Borrowing records</h1><p class="muted">A complete history of books borrowed and returned.</p></div>
+          </div>
+          <article class="panel">
+            <div class="table-toolbar records-toolbar">
+              <div><h2>Loan history <span class="count-badge" id="records-count">0</span></h2><p class="muted">Filter the lending history by status</p></div>
+              <div class="filter-tabs" role="group" aria-label="Filter records">
+                <button type="button" class="filter-tab active" data-record-filter="all">All</button>
+                <button type="button" class="filter-tab" data-record-filter="borrowed">Borrowed</button>
+                <button type="button" class="filter-tab" data-record-filter="returned">Returned</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>BOOK</th><th>STUDENT</th><th>ISSUED ON</th><th>RETURNED ON</th><th>STATUS</th></tr></thead>
+                <tbody id="records-table"></tbody>
+              </table>
+              <div class="empty-state hidden" id="records-empty"><span aria-hidden="true">▣</span><strong>No borrowing records</strong><p>Borrowed books will be recorded here.</p></div>
+            </div>
+          </article>
+        </section>
+      </div>
+      <footer class="page-footer">Campus Library <span>·</span> A simple library management system</footer>
+    </main>
+  </div>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <dialog class="form-dialog" id="form-dialog">
+    <form id="entity-form">
+      <div class="dialog-heading">
+        <div><p class="eyebrow" id="dialog-eyebrow">LIBRARY</p><h2 id="dialog-title">Add a book</h2><p class="muted" id="dialog-description"></p></div>
+        <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close dialog">×</button>
+      </div>
+      <div id="dialog-fields" class="dialog-fields"></div>
+      <p class="form-hint" id="form-hint"></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" type="button" data-action="close-dialog">Cancel</button>
+        <button class="button button-primary" type="submit" id="dialog-submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>
